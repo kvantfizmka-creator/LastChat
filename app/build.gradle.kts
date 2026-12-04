@@ -115,7 +115,7 @@ android {
 
     splits {
         abi {
-            // AppBundle tasks usually contain "bundle" in their name
+            // AppBundle tasks usually contain "bundle" in the name
             //noinspection WrongGradleMethod
             val isBuildingBundle = gradle.startParameter.taskNames.any { it.lowercase().contains("bundle") }
             isEnable = !isBuildingBundle && !disableAbiSplits.get()
@@ -309,6 +309,10 @@ dependencies {
     implementation(libs.haze.blur)
     implementation(libs.haze.blur.materials)
 
+    // Liquid Glass (kyant0 backdrop + shapes)
+    implementation(libs.backdrop)
+    implementation(libs.kyant.shapes)
+
     // koin
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
@@ -367,7 +371,7 @@ dependencies {
     // Paging3
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
-    
+
     // Palette (for color extraction from images)
     implementation(libs.androidx.palette.ktx)
 
